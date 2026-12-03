@@ -67,13 +67,15 @@ Real results in this workspace:
 ```text
 flutter pub get                                    Got dependencies!
 dart format --output=none --set-exit-if-changed .   Formatted 14 files (0 changed)
-flutter analyze --fatal-infos                      No issues found! (ran in 2.9s)
+flutter analyze --fatal-infos                      No issues found! (ran in 3.9s)
 flutter test --coverage                            All tests passed! (27 tests)
 flutter build appbundle --release                  app-release.aab (47.9MB)
 flutter test integration_test/app_test.dart -d RRCW700465T   All tests passed! (1 test)
 ```
 
-![Local checks](screenshots/local-checks.png)
+![flutter test](screenshots/real-flutter-test.png)
+
+![flutter analyze](screenshots/real-flutter-analyze.png)
 
 ## Device under test
 
@@ -85,7 +87,7 @@ flutter test integration_test/app_test.dart -d RRCW700465T   All tests passed! (
 | Serial | `RRCW700465T` |
 | Connection | USB, `adb` |
 
-![adb devices and device properties](screenshots/device-info.png)
+![adb devices and device properties](screenshots/real-device.png)
 
 The integration test really ran on this phone:
 
@@ -121,7 +123,7 @@ flutter build apk --release      ->  app-release.apk
   sha256 52D2ABA82489F5E7B12F46871613F6E575745B0CBB588BBC72C0FEE2EDA4AAC7
 ```
 
-![Release build and checksum](screenshots/release-build.png)
+![Release build, checksums, and published release](screenshots/real-release.png)
 
 ### Release signing
 
@@ -231,7 +233,7 @@ report:
 | `lib/performance_lab_page.dart` | 2 | 66 | 3.0% |
 | **Total** | **222** | **350** | **63.4%** |
 
-![Coverage run](screenshots/flutter-test-coverage.png)
+![Coverage run](screenshots/real-coverage.png)
 
 The low numbers are honest and expected:
 
