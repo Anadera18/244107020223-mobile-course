@@ -104,6 +104,10 @@ GitHub Release** as the distribution channel. The candidate AAB and the signed
 release APK are attached to the release, and the link is shared with testers
 only.
 
+- Release page: <https://github.com/Anadera18/244107020223-mobile-course/releases/tag/v1.0.0%2B3-beta>
+- Assets: `app-release.aab` (47.9 MB), `app-release.apk` (47.5 MB)
+- Tester instructions: [`docs/release-notes.md`](docs/release-notes.md)
+
 ```text
 flutter build appbundle --release
   ✓ Built build\app\outputs\bundle\release\app-release.aab (47.9MB)
