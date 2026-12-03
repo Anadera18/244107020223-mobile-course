@@ -8,6 +8,7 @@ identifies the Firebase project.
 
 ```
 android/app/google-services.json
+lib/firebase_options.dart
 android/key.properties
 *.jks
 ```
@@ -20,11 +21,24 @@ They are listed in `.gitignore`.
 npm i -g firebase-tools
 dart pub global activate flutterfire_cli
 firebase login
-flutterfire configure --project=week14-deploy-monitoring
+firebase projects:create week14-deploy-monitoring   # or Add project in console
+flutterfire configure --project=week14-deploy-monitoring \
+  --platforms=android \
+  --android-package-name=com.example.week14_deployment_monitoring
 ```
 
-`flutterfire configure` writes `android/app/google-services.json` and registers
-the Android app with the package id `com.example.week14_deployment_monitoring`.
+`flutterfire configure` writes `android/app/google-services.json` and
+`lib/firebase_options.dart`, and registers the Android app
+`1:274304574854:android:e2497ede38fd64b8983807`.
+
+### The console step that the CLI cannot do
+
+On a fresh Cloud project, `firebase projects:addfirebase` returns
+`403 PERMISSION_DENIED` until the Firebase Terms of Service are accepted in the
+console. Create (or open) the project once at
+<https://console.firebase.google.com/project/week14-deploy-monitoring/overview>
+and accept the terms. After that, `firebase projects:list` shows the project and
+`flutterfire configure` succeeds.
 
 ## How the build reacts to the file
 
@@ -41,7 +55,8 @@ if (hasFirebaseConfig) {
 
 Without the file, the build still succeeds and `initializeTelemetry()` catches
 the failed `Firebase.initializeApp()` and returns `LocalTelemetry`. The home
-screen shows which mode is active.
+screen shows which mode is active, so a tester can tell a Firebase build from a
+local one at a glance.
 
 ## Verifying on a device
 
@@ -49,25 +64,32 @@ Crashlytics does not report from a debug build on Android. Use a release build:
 
 ```bash
 flutter build apk --release
-flutter install --release
+adb install -r build/app/outputs/flutter-apk/app-release.apk
 ```
 
-Then:
+Then enable Analytics debug logging and watch the app:
 
 ```bash
-# Analytics debug view
 adb shell setprop debug.firebase.analytics.app com.example.week14_deployment_monitoring
-
-# Watch the events this app logs
-adb logcat | findstr /i "telemetry firebase"
+adb shell setprop log.tag.FA VERBOSE
+adb shell setprop log.tag.FA-SVC VERBOSE
+adb logcat | findstr /i "FA-SVC beta_feedback crashlytics"
 ```
 
-Trigger the in-app **Trigger test error** action and wait for the issue to
-appear in Crashlytics under version `1.0.0+3`.
+Expected output for the beta feedback action:
 
-## What was not verified
+```text
+V FA-SVC : Logging event: origin=app,name=beta_feedback_sent,params=Bundle[{screen_name=home, ...}]
+V FA-SVC : Network upload successful with code, uploadAttempted: 204, true
+I TRuntime.CctTransportBackend: Making request to: https://crashlyticsreports-pa.googleapis.com/...
+I TRuntime.CctTransportBackend: Status Code: 200
+```
 
-The Firebase dashboard screenshots are captured manually after the release build
-is installed, because the dashboard requires the project owner's Google session.
-The code path, event name, and error type are verified locally through the
-telemetry tests and `adb logcat`.
+## Dashboard
+
+- Analytics: <https://console.firebase.google.com/project/week14-deploy-monitoring/analytics>
+- Crashlytics: <https://console.firebase.google.com/project/week14-deploy-monitoring/crashlytics>
+
+Data appears after a short processing delay. Use the Analytics **DebugView** while
+the `debug.firebase.analytics.app` property is set to see events in near real
+time.

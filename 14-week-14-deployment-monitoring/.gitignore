@@ -50,5 +50,6 @@ app.*.map.json
 # These files exist only on the release machine and are never committed.
 android/key.properties
 android/app/google-services.json
+lib/firebase_options.dart
 *.jks
 *.keystore

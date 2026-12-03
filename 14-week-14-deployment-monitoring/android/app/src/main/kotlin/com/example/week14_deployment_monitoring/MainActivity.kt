@@ -1,4 +1,4 @@
-package com.example.week13_ci_cd_automation
+package com.example.week14_deployment_monitoring
 
 import io.flutter.embedding.android.FlutterActivity
 

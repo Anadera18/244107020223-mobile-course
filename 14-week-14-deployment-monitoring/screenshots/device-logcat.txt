@@ -1,0 +1,12 @@
+
+12-04 00:19:38.936   857  1121 I TRuntime.CctTransportBackend: Making request to: https://crashlyticsreports-pa.googleapis.com/v1/firelog/legacy/batchlog
+12-04 00:19:39.088  1935  1935 D BoundBrokerSvc: onRebind: Intent { act=com.google.android.gms.common.telemetry.service.START dat=chimera-action:/... xflg=0x4 cmp=com.google.android.gms/.chimera.PersistentApiService }
+12-04 00:19:39.680  1935  1169 V FA-SVC  : Network upload successful with code, uploadAttempted: 204, true
+12-04 00:19:41.065   857  1121 I TRuntime.CctTransportBackend: Status Code: 200
+12-04 00:19:44.107  1935  1935 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.common.telemetry.service.START dat=chimera-action:/... xflg=0x4 cmp=com.google.android.gms/.chimera.PersistentApiService }
+12-04 00:19:48.889  1935  1169 V FA-SVC  : Logging event: origin=app,name=beta_feedback_sent,params=Bundle[{screen_name=home, ga_event_origin(_o)=app, ga_screen_class(_sc)=MainActivity, ga_screen_id(_si)=7246378131014808928}]
+12-04 00:19:49.438  1935  1169 V FA-SVC  :       name: beta_feedback_sent
+12-04 00:19:49.493  1935  1169 V FA-SVC  : Network upload successful with code, uploadAttempted: 204, true
+12-04 00:20:15.280   857  1020 I TRuntime.CctTransportBackend: Making request to: https://firebaselogging-pa.googleapis.com/v1/firelog/legacy/batchlog
+12-04 00:20:16.388  1935  1935 D BoundBrokerSvc: onRebind: Intent { act=com.google.android.gms.common.telemetry.service.START dat=chimera-action:/... xflg=0x4 cmp=com.google.android.gms/.chimera.PersistentApiService }
+
